@@ -5,7 +5,7 @@
 #   BASIC_AUTH_USER=...   BASIC_AUTH_PASS=...   GREMIUM_PASS=... (optional, Bereich „Offene Fragen“)
 services:
   laufkarte:
-    image: node:20-alpine
+    image: node:24-alpine
     restart: unless-stopped
     # Code holen, Daten-Volume dem Benutzer node geben, Server ohne Root-Rechte starten
     command:

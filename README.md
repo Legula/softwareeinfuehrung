@@ -10,7 +10,7 @@ Rückfragen, Laufzettel und ein Mail-Protokoll sind enthalten.
 | --- | --- |
 | Allgemein | Name der Verwaltung, Kürzel der Vorgangsnummer, Links in der Kopfzeile |
 | Organisationseinheiten | Bezeichnung, Funktion, Mailadresse und Frist je Stelle, Standardfrist, Feiertage |
-| Begriffe | Leitung, Dienstanweisung, Dienstvereinbarung, Kämmerei, Vergabestelle, Landesrecht (GO, GPA, DSG, BITV) |
+| Begriffe | Leitung, Dienstanweisung, Dienstvereinbarung, Kämmerei, Vergabestelle, Landesrecht (GO, GPA, DSG, BITV, LPVG) |
 | Mails | Testmodus, Test-Adresse, Anrede, Schlusssatz, Adresse der Laufkarte |
 | Checklisten | Prüfpunkte je Stelle: Texte ändern, Punkte ausblenden, eigene Punkte anhängen; Zustimmungen Dritter umbenennen und ergänzen (wahlweise immer Pflicht) |
 | Texte und Pflichtfelder | Abschnittstitel, Einleitungen, Stationsnamen, Feldbeschriftungen, Hilfetexte; Pflicht bei Freitextfeldern |
@@ -61,7 +61,7 @@ Benutzer und Passwort stehen nur in den Umgebungsvariablen des Projekts auf dem 
 ## Start ohne Docker
 
 ```bash
-node server.js              # Node 18 oder neuer, keine weiteren Pakete nötig
+node server.js              # Node 22 oder neuer, keine weiteren Pakete nötig
 ```
 
 ## Aufbau
