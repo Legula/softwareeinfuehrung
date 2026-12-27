@@ -60,7 +60,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .chip.me{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .chip.late{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .chip.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.hint{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
 .newbtns{display:grid;gap:6px;margin-top:10px}
+.demolinks{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:6px;font-size:.85rem}.demolinks .sub{padding:0 8px}.demolinks button.ghost{text-align:left;font-size:.85rem}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 .empty h3{color:var(--fg);margin:0 0 6px}
 .card{padding:18px 20px}
@@ -70,7 +72,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .where{font-size:.9rem}
 .where b{color:var(--accent)}.where b.fin-ok{color:var(--good)}.where b.fin-no{color:var(--bad)}
 .route{display:flex;gap:0;overflow-x:auto;margin:16px 0 4px;padding-bottom:4px}
-.stop{flex:1 0 88px;position:relative;padding:22px 6px 0;text-align:center;font-size:.78rem;color:var(--muted)}
+.stop{flex:1 0 120px;hyphens:manual;position:relative;padding:22px 6px 0;text-align:center;font-size:.78rem;color:var(--muted)}
 .stop::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--line)}
 .stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
 .stop i{position:absolute;top:1px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
@@ -155,7 +157,7 @@ table.log th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:
 .secfb{font-size:.78rem;padding:2px 8px}
 .sumright{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .num{font-variant-numeric:tabular-nums}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9rem;z-index:20;max-width:min(420px,calc(100% - 32px))}
 @media (prefers-reduced-motion:no-preference){.item,.sec{transition:border-color .15s}}
 </style>
 
@@ -552,7 +554,7 @@ const seitText = iso => { const n = daysSince(iso); return n <= 0 ? 'seit heute'
 const rid = () => Math.random().toString(36).slice(2, 10);
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-function toast(msg){ const t = $('#toast'); t.textContent = T(msg); t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 3200); }
+function toast(msg){ const t = $('#toast'); t.textContent = T(msg); t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2600); }
 
 // ===== Speicher: geteilte Datenbank, sonst lokal im Browser =====
 const state = {fb:{}, view:'karte', items:{}, role: lsGet('lk_role') || 'FE', sel: null, filter: 'me', tab: 'karte', drafts:{}, ui:{}, readonly:false, mode:'lokal'};
@@ -1051,19 +1053,19 @@ function renderList(){
     return `<button type="button" class="item" data-open="${esc(v.id)}" aria-current="${v.id === state.sel}"><span class="nr">${esc(v.nr)}</span><span class="t">${esc(v.f.vorhaben || 'Neuer Antrag')}</span><span class="sub">${esc(ST[v.status])}</span><div class="chips" style="margin-top:4px">${chips}</div></button>`;
   }).join('');
   $('#newbtns').innerHTML = (state.role === 'FE' && !state.readonly ? `<button type="button" class="primary" data-act="new">Neuen Antrag anlegen</button>` : '') +
-    `<button type="button" data-act="sample">Beispielvorgang erzeugen</button><button type="button" data-act="demo" title="Legt einen vollständig durchlaufenen Vorgang mit allen Stationen an">Abgeschlossenen Demovorgang erzeugen</button>`;
+    `<div class="demolinks"><span class="sub">Zum Ausprobieren:</span><button type="button" class="ghost" data-act="sample">Beispielvorgang anlegen</button><button type="button" class="ghost" data-act="demo" title="Legt einen vollständig durchlaufenen Vorgang mit allen Stationen an">Abgeschlossenen Demovorgang anlegen</button></div>`;
 }
 function stations(v){
   const f = v.f, r = v.reached, s = [{k:'S0', l:'Antrag', o:'Antragsteller'}, {k:'S1', l:'Prüfung', o:'{R151}'}];
   if (f.strategie === 'nein'){}
-  else if (f.verfahren === 'vorhanden'){ s.push({k:'V12', l:'Org. + {DSB}/{ISB}', o:'{R112} · {DSB} · {ISB}'}); if (r.includes('N4')) s.push({k:'N4', l:'Klärung', o:'Antragsteller'}); }
+  else if (f.verfahren === 'vorhanden'){ s.push({k:'V12', l:'Stellungnahmen', o:'{R112} · {DSB} · {ISB}, ggf. danach {PR}', kurz:'3 Stellen parallel'}); if (r.includes('N4')) s.push({k:'N4', l:'Klärung', o:'Antragsteller'}); }
   else if (f.verfahren === 'neu'){
-    s.push({k:'N1', l:'Fortschreibung', o:'{R013} · {R15}'});
+    s.push({k:'N1', l:'Fortschreibung', o:'{R013} · {R15}', kurz:'2 Stellen parallel'});
     if (f.ergebnis === 'B' || r.includes('B1')) s.push({k:'B1', l:'Auswahl', o:'Antragsteller'});
-    s.push({k:'N2', l:'Stellungnahmen + {PR}', o:'{DSB} · {ISB} · {R112}'});
+    s.push({k:'N2', l:'Stellungnahmen', o:'{DSB} · {ISB} · {R112}, ggf. danach {PR}', kurz:'3 Stellen parallel'});
     if (r.includes('N4')) s.push({k:'N4', l:'Klärung', o:'Antragsteller'});
   } else s.push({k:'?', l:'Weg folgt nach Prüfung', o:''});
-  s.push(v.status === 'S90' ? {k:'S90', l:'Ende ohne Einführung', o:''} : {k:'S99', l:'Freigabe + Protokoll', o:''});
+  s.push(v.status === 'S90' ? {k:'S90', l:'Ende ohne Einführung', o:''} : {k:'S99', l:'Freigabe', o:'Protokoll fürs DMS'});
   return s.map(x => Object.assign(x, {cls: x.k === v.status ? (x.k === 'S90' ? 'end' : FINAL(x.k) ? 'done' : 'now') : r.includes(x.k) ? 'done' : ''}));
 }
 function optsHtml(fd, x, ed, multi, f = {}){
@@ -1625,8 +1627,8 @@ function renderMain(){
   let h = `<div class="head"><div><span class="nr">${esc(v.nr)}</span><h2>${esc(v.f.vorhaben || 'Neuer Antrag')}</h2><div class="sub">${esc(v.f.fe_oe || 'Antragsteller')} · angelegt ${fmt(v.created)}</div></div>
     <div class="where">${FINAL(v.status) ? `<b class="${v.status === 'S99' ? 'fin-ok' : 'fin-no'}">${esc(ST[v.status])}</b>` : `Liegt bei: <b>${bei.map(r => esc(SHORT[r])).join(', ')}</b><br><span class="sub">${seitText(v.since)} (${fmt(v.since)}) · Frist ${fr}</span>`}</div></div>`;
   if (v.f.vza && v.f.vza.trim() !== '0') h += `<div style="margin-top:8px"><span class="chip">Geschätzte Einsparung: ${esc(v.f.vza)} VZÄ/Jahr</span></div>`;
-  { const ci = consentItems(v.f).filter(it => it.req); if (ci.length) { const d = ci.filter(it => consentDone(v.f, it)).length; h += `<div style="margin-top:8px"><span class="chip ${d === ci.length ? 'ok' : 'late'}">Zustimmungen Dritter: ${d} von ${ci.length} erteilt</span></div>`; } }
-  h += `<div class="route" aria-label="Fortschritt">${stations(v).map(s => `<div class="stop ${s.cls}"><i aria-hidden="true"></i><span>${esc(s.l)}</span><span class="sub">${esc(s.o)}</span></div>`).join('')}</div>`;
+  { const ci = consentItems(v.f).filter(it => it.req); if (ci.length) { const d = ci.filter(it => consentDone(v.f, it)).length; const offen = ci.length - d, nachFrei = v.status === 'S99' && offen; h += `<div style="margin-top:8px"><span class="chip ${d === ci.length ? 'ok' : nachFrei ? 'hint' : 'late'}">${nachFrei ? `${offen} ${offen === 1 ? 'Punkt' : 'Punkte'} vor Inbetriebnahme offen` : `Zustimmungen Dritter: ${d} von ${ci.length} erteilt`}</span></div>`; } }
+  h += `<div class="route" aria-label="Fortschritt">${stations(v).map(s => `<div class="stop ${s.cls}"><i aria-hidden="true"></i><span>${esc(s.l)}</span><span class="sub"${s.kurz ? ` title="${esc(s.o)}"` : ''}>${esc(T(s.kurz || s.o).replace(/-/g, '\u2011'))}</span></div>`).join('')}</div>`;
   h += `<div class="tabs" role="tablist">${[['karte','Laufkarte'],['zettel','Laufzettel (' + v.log.length + ')'],['mails','Mails (' + v.mails.length + ')'],['protokoll','Protokoll']].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${l}</button>`).join('')}</div>`;
 
   if (state.tab === 'zettel'){
