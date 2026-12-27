@@ -8,20 +8,22 @@
 <style>
 /* Layout: Kopfleiste mit Rollenwahl, links Posteingang, rechts die Laufkarte des gewählten Vorgangs */
 :root{
-  --bg:#f3f5f6; --surface:#ffffff; --surface-2:#eef2f3; --line:#d5dde0; --fg:#17262b; --muted:#56686e;
-  --accent:#0d6b73; --accent-soft:#dcefef; --on-accent:#ffffff;
-  --good:#2f7d3b; --good-soft:#e2f2e3; --warn:#9a6400; --warn-soft:#fbf0d8; --bad:#b3261e; --bad-soft:#fbe4e1;
+  /* Farben nach den Farbstiften im Geschäftsgang: Blaustift für Bearbeitung und Aktionen, Grünstift für Zustimmung
+     und Freigabe, Braunstift für Hinweise und Klärung, Rotstift für Ablehnung. Grund ist Recyclingpapier, Schrift Tinte. */
+  --bg:#ecede8; --surface:#fbfbf9; --surface-2:#f1f2ee; --line:#d3d5ce; --fg:#1c2230; --muted:#5a6070;
+  --accent:#2a4da8; --accent-soft:#e3e9f7; --on-accent:#ffffff;
+  --good:#1b6e45; --good-soft:#dff1e6; --warn:#8a5a2b; --warn-soft:#f3e8dc; --bad:#b42318; --bad-soft:#fbe3e0;
   --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#111a1d; --surface:#182428; --surface-2:#1f2e33; --line:#30444a; --fg:#e4ecee; --muted:#9db0b5;
-  --accent:#4fb8bf; --accent-soft:#173b3f; --on-accent:#08221f;
-  --good:#7cc98a; --good-soft:#1d3523; --warn:#e5b45a; --warn-soft:#3a2e15; --bad:#f0897f; --bad-soft:#3d1f1c; color-scheme:dark}}
+  --bg:#15181e; --surface:#1c2028; --surface-2:#232834; --line:#343b4a; --fg:#e6e8ec; --muted:#a2a9b6;
+  --accent:#8fa8ee; --accent-soft:#22305a; --on-accent:#0e1630;
+  --good:#6ccb94; --good-soft:#183526; --warn:#d7a574; --warn-soft:#3a2a1a; --bad:#f08a80; --bad-soft:#3f1f1d; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111a1d; --surface:#182428; --surface-2:#1f2e33; --line:#30444a; --fg:#e4ecee; --muted:#9db0b5;
-  --accent:#4fb8bf; --accent-soft:#173b3f; --on-accent:#08221f;
-  --good:#7cc98a; --good-soft:#1d3523; --warn:#e5b45a; --warn-soft:#3a2e15; --bad:#f0897f; --bad-soft:#3d1f1c; color-scheme:dark}
+  --bg:#15181e; --surface:#1c2028; --surface-2:#232834; --line:#343b4a; --fg:#e6e8ec; --muted:#a2a9b6;
+  --accent:#8fa8ee; --accent-soft:#22305a; --on-accent:#0e1630;
+  --good:#6ccb94; --good-soft:#183526; --warn:#d7a574; --warn-soft:#3a2a1a; --bad:#f08a80; --bad-soft:#3f1f1d; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px;max-width:1280px;margin:0 auto}
@@ -66,7 +68,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .head .nr{font-family:var(--font-mono);color:var(--muted);font-size:.85rem}
 .head h2{margin:2px 0 4px;font-size:1.25rem;text-wrap:balance}
 .where{font-size:.9rem}
-.where b{color:var(--accent)}
+.where b{color:var(--accent)}.where b.fin-ok{color:var(--good)}.where b.fin-no{color:var(--bad)}
 .route{display:flex;gap:0;overflow-x:auto;margin:16px 0 4px;padding-bottom:4px}
 .stop{flex:1 0 88px;position:relative;padding:22px 6px 0;text-align:center;font-size:.78rem;color:var(--muted)}
 .stop::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--line)}
@@ -136,7 +138,7 @@ table.log th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:
 .proto h1{font-size:1.25rem;margin:0 0 4px}.proto h2{font-size:1rem;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
 .proto table{border-collapse:collapse;width:100%;margin:0 0 6px}.proto th,.proto td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top;font-size:.85rem}
 .proto th{background:#eee;color:#111;width:34%}.proto .lz th{width:auto}.proto .meta{color:#444;margin:0 0 10px;font-size:.85rem}.proto ul{margin:0;padding-left:18px}.proto .pre{white-space:pre-wrap}
-#printarea{background:#fff;color:#111;padding:0;--surface:#fff;--surface-2:#f1f3f4;--line:#8a979b;--fg:#111;--muted:#444;--accent:#0d6b73;--accent-soft:#dcefef;--good:#2f7d3b;--good-soft:#e2f2e3;--warn:#9a6400;--warn-soft:#fbf0d8;--bad:#b3261e;--bad-soft:#fbe4e1}
+#printarea{background:#fff;color:#111;padding:0;--surface:#fff;--surface-2:#f1f2ee;--line:#8a8f99;--fg:#111;--muted:#444;--accent:#2a4da8;--accent-soft:#e3e9f7;--good:#1b6e45;--good-soft:#dff1e6;--warn:#8a5a2b;--warn-soft:#f3e8dc;--bad:#b42318;--bad-soft:#fbe3e0}
 .flowwrap{overflow-x:auto;margin-top:12px}.flow{display:block;width:100%;min-width:620px;max-width:860px;height:auto;margin:0 auto;font-family:var(--font-body)}
 #printarea .flow{min-width:0;max-height:225mm;font-family:Arial,Helvetica,sans-serif}
 .flowdet{table-layout:fixed;min-width:640px}.flowdet td{font-size:.84rem}.flowdet .sub{font-size:.78rem}.flowdet th:nth-child(1){width:4%}.flowdet th:nth-child(2){width:19%}.flowdet th:nth-child(3){width:34%}.flowdet th:nth-child(4){width:25%}.flowdet th:nth-child(5){width:18%}.flowdet td{hyphens:auto;overflow-wrap:anywhere}
@@ -1612,7 +1614,7 @@ function renderMain(){
   if (state.view === 'flow') return renderFlow();
   const m = $('#main'), v = state.items[state.sel];
   if (!v){
-    m.innerHTML = `<div class="empty"><h3>Kein Vorgang gewählt</h3><p>Wählen Sie links einen Vorgang. Oben stellen Sie ein, aus Sicht welcher Stelle Sie testen.</p><p class="sub">Ablauf im Test: Antrag als Antragsteller anlegen und absenden, dann Rolle wechseln ({R151}, {R013}, {R15}, {DSB}, {ISB}, {R112}) und jeweils weiterleiten. Jede Mail landet im Reiter „Mails“.</p></div>`;
+    m.innerHTML = `<div class="empty"><h3>Kein Vorgang gewählt</h3><p>Wählen Sie links einen Vorgang. Oben stellen Sie ein, aus Sicht welcher Stelle Sie testen.</p><p class="sub">${esc('Ablauf im Test: Antrag als Antragsteller anlegen und absenden, dann Rolle wechseln ({R151}, {R013}, {R15}, {DSB}, {ISB}, {R112}) und jeweils weiterleiten. Jede Mail landet im Reiter „Mails“.')}</p></div>`;
     return;
   }
   const scroll = window.scrollY;
@@ -1621,7 +1623,7 @@ function renderMain(){
     ? bei.map(r => `${esc(SHORT[r])} <span class="num" style="${spaet.includes(r) ? 'color:var(--bad);font-weight:600' : ''}">${fmt(fristVon(v, r))}</span>`).join(', ')
     : `<span class="num" style="${spaet.length ? 'color:var(--bad);font-weight:600' : ''}">${bei.length ? fmt(fristVon(v, bei[0])) : fmt(v.frist)}</span>`;
   let h = `<div class="head"><div><span class="nr">${esc(v.nr)}</span><h2>${esc(v.f.vorhaben || 'Neuer Antrag')}</h2><div class="sub">${esc(v.f.fe_oe || 'Antragsteller')} · angelegt ${fmt(v.created)}</div></div>
-    <div class="where">${FINAL(v.status) ? `<b>${esc(ST[v.status])}</b>` : `Liegt bei: <b>${bei.map(r => esc(SHORT[r])).join(', ')}</b><br><span class="sub">${seitText(v.since)} (${fmt(v.since)}) · Frist ${fr}</span>`}</div></div>`;
+    <div class="where">${FINAL(v.status) ? `<b class="${v.status === 'S99' ? 'fin-ok' : 'fin-no'}">${esc(ST[v.status])}</b>` : `Liegt bei: <b>${bei.map(r => esc(SHORT[r])).join(', ')}</b><br><span class="sub">${seitText(v.since)} (${fmt(v.since)}) · Frist ${fr}</span>`}</div></div>`;
   if (v.f.vza && v.f.vza.trim() !== '0') h += `<div style="margin-top:8px"><span class="chip">Geschätzte Einsparung: ${esc(v.f.vza)} VZÄ/Jahr</span></div>`;
   { const ci = consentItems(v.f).filter(it => it.req); if (ci.length) { const d = ci.filter(it => consentDone(v.f, it)).length; h += `<div style="margin-top:8px"><span class="chip ${d === ci.length ? 'ok' : 'late'}">Zustimmungen Dritter: ${d} von ${ci.length} erteilt</span></div>`; } }
   h += `<div class="route" aria-label="Fortschritt">${stations(v).map(s => `<div class="stop ${s.cls}"><i aria-hidden="true"></i><span>${esc(s.l)}</span><span class="sub">${esc(s.o)}</span></div>`).join('')}</div>`;
